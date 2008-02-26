@@ -1,0 +1,39 @@
+python-pyxattr (0.2.2-1) unstable; urgency=low
+
+  * New upstream release (Closes: #431112)
+  * Acknowledge NMUs (thanks Pierre!) (Closes: #373348, #368616)
+
+ -- Iustin Pop <iusty@k1024.org>  Mon, 16 Jul 2007 20:58:34 +0200
+
+python-pyxattr (0.2.1-1.1) unstable; urgency=low
+
+  * Non-maintainer upload.
+  * Update package to the last python policy (Closes: #373348).
+  * Package is now arch:any (Closes: #368616).
+
+ -- Pierre Habouzit <madcoder@debian.org>  Sun,  2 Jul 2006 15:44:23 +0200
+
+python-pyxattr (0.2.1-1) unstable; urgency=low
+
+  * New upstream release (fixes a symlink handling bug 
+    and a possible memory leak)
+  * Stop building python 2.2 packages (closes: #351150)
+  * Start building python 2.4 packages
+  * Updated standards version to 3.6.2 (no changes)
+  * Update FSF address in copyright file
+
+ -- Iustin Pop <iusty@k1024.org>  Sat, 11 Feb 2006 23:28:43 +0200
+
+python-pyxattr (0.2-2) unstable; urgency=low
+
+  * Fixed missing dependency on python (closes: #258484)
+  * Updates to standards version 3.6.1
+
+ -- Iustin Pop <iusty@k1024.org>  Sun, 11 Jul 2004 02:16:09 +0300
+
+python-pyxattr (0.2-1) unstable; urgency=low
+
+  * Initial Release.
+
+ -- Iustin Pop <iusty@k1024.org>  Tue, 16 Sep 2003 01:27:31 +0300
+
