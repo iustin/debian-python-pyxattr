@@ -1,8 +1,8 @@
-COPYING.LGPL-3
-MANIFEST
+COPYING
 MANIFEST.in
 NEWS
 README
+epydoc.conf
 setup.cfg
 setup.py
 xattr.c
