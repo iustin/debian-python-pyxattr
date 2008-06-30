@@ -1,0 +1,13 @@
+COPYING.LGPL-3
+MANIFEST
+MANIFEST.in
+NEWS
+README
+setup.cfg
+setup.py
+xattr.c
+pyxattr.egg-info/PKG-INFO
+pyxattr.egg-info/SOURCES.txt
+pyxattr.egg-info/dependency_links.txt
+pyxattr.egg-info/top_level.txt
+test/test_xattr.py
