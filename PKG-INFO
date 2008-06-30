@@ -1,8 +1,8 @@
 Metadata-Version: 1.0
 Name: pyxattr
-Version: 0.3.0
+Version: 0.4.0
 Summary: Filesystem extended attributes for python
-Home-page: http://pyxattr.sourceforge.net
+Home-page: http://pyxattr.sourceforge.net/
 Author: Iustin Pop
 Author-email: iusty@k1024.org
 License: LGPL
