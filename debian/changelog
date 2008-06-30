@@ -1,3 +1,13 @@
+python-pyxattr (0.4.0-1) unstable; urgency=low
+
+  * New Upstream Version, with license changed to LGPL
+  * Update to Policy 3.8.0
+  * Update the rules file for newer pysupport version
+  * Update debhelper compat level to 7
+  * Added watch file
+
+ -- Iustin Pop <iusty@k1024.org>  Mon, 30 Jun 2008 23:26:01 +0200
+
 python-pyxattr (0.2.2-2) unstable; urgency=low
 
   * Upgrade standards version to 3.7.3 (no changes required)
