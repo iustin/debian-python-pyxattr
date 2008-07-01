@@ -28,7 +28,9 @@ clean:
 	dh_testdir
 	dh_testroot
 	rm -f build-arch-stamp build-indep #CONFIGURE-STAMP#
-	rm -rf build
+	rm -rf build html
+	rm -f xattr.so
+	rm -f $(PYVERS:%=build-python%)
 	dh_clean 
 
 install: build $(PYVERS:%=install-python%)
