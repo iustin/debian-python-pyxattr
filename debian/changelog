@@ -1,3 +1,10 @@
+python-pyxattr (0.4.0-2) unstable; urgency=low
+
+  * Fix "FTBFS on GNU/kFreeBSD" (added a modified form of the submitted patch,
+    thanks Cyril Brulebois) (Closes: #540979)
+
+ -- Iustin Pop <iusty@k1024.org>  Wed, 12 Aug 2009 22:08:08 +0200
+
 python-pyxattr (0.4.0-1) unstable; urgency=low
 
   * New Upstream Version, with license changed to LGPL
