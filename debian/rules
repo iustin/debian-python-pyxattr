@@ -8,8 +8,6 @@
 # Uncomment this to turn on verbose mode.
 #export DH_VERBOSE=1
 
-include /usr/share/quilt/quilt.make
-
 # This has to be exported to make some magic below work.
 export DH_OPTIONS
 
@@ -18,7 +16,7 @@ PYVERS := $(shell pyversions -vr)
 build: $(PYVERS:%=build-python%) build-indep
 	touch $@
 
-build-python%: $(QUILT_STAMPFN)
+build-python%:
 	python$* setup.py build
 	touch $@
 
@@ -26,7 +24,7 @@ build-indep:
 	./setup.py build_ext -i && epydoc --config epydoc.conf
 	touch $@
 
-clean: unpatch
+clean:
 	dh_testdir
 	dh_testroot
 	rm -f build-arch-stamp build-indep #CONFIGURE-STAMP#
