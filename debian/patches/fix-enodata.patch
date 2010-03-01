@@ -8,8 +8,8 @@ Iustin Pop, <iusty@k1024.org>
 Wed, 12 Aug 2009 21:58:36 +0200
 --- a/xattr.c
 +++ b/xattr.c
-@@ -376,7 +376,11 @@
-                         goto free_list;
+@@ -444,7 +444,11 @@
+                     }
                      nalloc = nval;
                      continue;
 -                } else if(errno == ENODATA || errno == ENOATTR) {
