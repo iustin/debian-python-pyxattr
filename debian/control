@@ -1,10 +1,10 @@
 Source: python-pyxattr
 Section: python
 Priority: optional
-Maintainer: Iustin Pop <iusty@k1024.org>
+Maintainer: Iustin Pop <iustin@debian.org>
 Build-Depends: debhelper (>= 7), python (>= 2.3.5-11), python-all-dev (>= 2.3.5-11),
  python-support (>= 0.6), libattr1-dev, python-setuptools, python-epydoc, quilt
-Standards-Version: 3.8.2
+Standards-Version: 3.8.4
 Homepage: http://pyxattr.sourceforge.net/
 Vcs-Browser: http://git.k1024.org/debian-pyxattr.git
 Vcs-Git: git://git.k1024.org/debian-pyxattr.git
