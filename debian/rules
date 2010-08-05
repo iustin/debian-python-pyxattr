@@ -18,6 +18,7 @@ build: $(PYVERS:%=build-python%) build-indep
 
 build-python%:
 	python$* setup.py build
+	python$*-dbg setup.py build
 	touch $@
 
 build-indep:
@@ -34,9 +35,12 @@ clean:
 	dh_clean
 
 install: build $(PYVERS:%=install-python%)
+	find debian/python-pyxattr-dbg ! -type d ! -name '*_d.so' | xargs rm -f
+	find debian/python-pyxattr-dbg -depth -empty -print0 | xargs -r0 rmdir
 
 install-python%:
-	python$* setup.py install --root $(CURDIR)/debian/python-pyxattr
+	python$* setup.py install --root $(CURDIR)/debian/python-pyxattr --install-layout=deb
+	python$*-dbg setup.py install --root $(CURDIR)/debian/python-pyxattr-dbg --install-layout=deb
 
 # Build architecture-dependent files here.
 binary-arch: build install
@@ -44,7 +48,9 @@ binary-arch: build install
 	dh_testroot
 	dh_installchangelogs
 	dh_installdocs
-	dh_strip
+	dh_strip -ppython-pyxattr --dbg-package=python-pyxattr-dbg
+	rm -rf debian/python-pyxattr-dbg/usr/share/doc/python-pyxattr-dbg
+	ln -s python-pyxattr debian/python-pyxattr-dbg/usr/share/doc/python-pyxattr-dbg
 	dh_compress -X.js
 	dh_fixperms
 	dh_pysupport
