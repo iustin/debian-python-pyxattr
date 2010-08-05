@@ -5,7 +5,7 @@ Maintainer: Iustin Pop <iustin@debian.org>
 Build-Depends: debhelper (>= 7),
  python-all (>= 2.6.2), python-all-dev (>= 2.6.2), python-all-dbg,
  python-support (>= 0.6), libattr1-dev, python-setuptools, python-epydoc
-Standards-Version: 3.8.4
+Standards-Version: 3.9.1
 Homepage: http://pyxattr.sourceforge.net/
 Vcs-Browser: http://git.k1024.org/debian-pyxattr.git
 Vcs-Git: git://git.k1024.org/debian-pyxattr.git
@@ -15,7 +15,7 @@ Architecture: any
 Depends: ${python:Depends}, ${shlibs:Depends}, ${misc:Depends}
 Provides: ${python:Provides}
 Replaces: python2.3-pyxattr (<< 0.2.1-1.1), python2.4-pyxattr (<< 0.2.1-1.1)
-Conflicts: python2.3-pyxattr (<< 0.2.1-1.1), python2.4-pyxattr (<< 0.2.1-1.1)
+Breaks: python2.3-pyxattr (<< 0.2.1-1.1), python2.4-pyxattr (<< 0.2.1-1.1)
 Suggests: python-pyxattr-dbg
 Description: module for manipulating filesystem extended attributes
  pyxattr is a Python interface to the libattr library. It allows
