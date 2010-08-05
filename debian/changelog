@@ -1,3 +1,11 @@
+python-pyxattr (0.5.0-2) unstable; urgency=low
+
+  * Apply a modified version of the Ubuntu patch for enabling debug
+    packages, thanks Angel Abad (Closes: #591634).
+  * Standards version 3.9.1 (use Breaks instead of Conflicts).
+
+ -- Iustin Pop <iustin@debian.org>  Thu, 05 Aug 2010 13:50:26 -0400
+
 python-pyxattr (0.5.0-1) unstable; urgency=low
 
   * New upstream version
