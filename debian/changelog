@@ -2,8 +2,10 @@ python-pyxattr (0.5.1-1) unstable; urgency=low
 
   * New upstream bug-fix release, fixing reference leaks and potential
     NULL pointer dereferences in low memory cases
+  * Add python 3 packages, based on patch from Didier 'OdyX' Raboud
+    (Closes: #606898)
 
- -- Iustin Pop <iustin@debian.org>  Wed, 16 May 2012 20:03:33 +0200
+ -- Iustin Pop <iustin@debian.org>  Wed, 16 May 2012 21:00:12 +0200
 
 python-pyxattr (0.5.0-3) unstable; urgency=low
 
