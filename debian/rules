@@ -13,7 +13,10 @@ export DH_OPTIONS
 
 PYVERS := $(shell pyversions -vr)
 
-build: $(PYVERS:%=build-python%) build-indep
+build: build-arch build-indep
+	touch $@
+
+build-arch: $(PYVERS:%=build-python%)
 	touch $@
 
 build-python%:
@@ -54,7 +57,7 @@ binary-arch: build install
 	ln -s python-pyxattr debian/python-pyxattr-dbg/usr/share/doc/python-pyxattr-dbg
 	dh_compress -X.js
 	dh_fixperms
-	dh_pysupport
+	dh_python2
 	dh_installdeb
 	dh_shlibdeps
 	dh_gencontrol
