@@ -22,16 +22,16 @@ build-python%:
 	touch $@
 
 build-indep:
-	./setup.py build_ext -i && epydoc --config epydoc.conf
+	$(MAKE) doc
 	touch $@
 
 clean:
 	dh_testdir
 	dh_testroot
 	rm -f build-arch-stamp build-indep #CONFIGURE-STAMP#
-	rm -rf build html
-	rm -f xattr.so
+	$(MAKE) clean
 	rm -f $(PYVERS:%=build-python%)
+	rm -rf pxattr.egg-info
 	dh_clean
 
 install: build $(PYVERS:%=install-python%)
@@ -48,6 +48,7 @@ binary-arch: build install
 	dh_testroot
 	dh_installchangelogs
 	dh_installdocs
+	dh_sphinxdoc
 	dh_strip -ppython-pyxattr --dbg-package=python-pyxattr-dbg
 	rm -rf debian/python-pyxattr-dbg/usr/share/doc/python-pyxattr-dbg
 	ln -s python-pyxattr debian/python-pyxattr-dbg/usr/share/doc/python-pyxattr-dbg
