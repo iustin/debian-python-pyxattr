@@ -12,11 +12,18 @@
 export DH_OPTIONS
 
 PYVERS := $(shell pyversions -vr)
+PY3VERS := $(shell py3versions -vr)
+
+PKGROOT=$(CURDIR)/debian/python-pyxattr
+DBGROOT=$(CURDIR)/debian/python-pyxattr-dbg
+PKG3ROOT=$(CURDIR)/debian/python3-pyxattr
+DBG3ROOT=$(CURDIR)/debian/python3-pyxattr-dbg
 
 build: build-arch build-indep
 	touch $@
 
-build-arch: $(PYVERS:%=build-python%)
+build-arch: $(PYVERS:%=build-python%) $(PY3VERS:%=build-python%)
+	$(MAKE) doc
 	touch $@
 
 build-python%:
@@ -25,25 +32,29 @@ build-python%:
 	touch $@
 
 build-indep:
-	$(MAKE) doc
 	touch $@
 
 clean:
 	dh_testdir
 	dh_testroot
-	rm -f build-arch-stamp build-indep #CONFIGURE-STAMP#
+	rm -f build-indep build-arch
 	$(MAKE) clean
 	rm -f $(PYVERS:%=build-python%)
+	rm -f $(PY3VERS:%=build-python%)
 	rm -rf pxattr.egg-info
 	dh_clean
 
-install: build $(PYVERS:%=install-python%)
-	find debian/python-pyxattr-dbg ! -type d ! -name '*_d.so' | xargs rm -f
-	find debian/python-pyxattr-dbg -depth -empty -print0 | xargs -r0 rmdir
+install: build $(PYVERS:%=install-python%) $(PY3VERS:%=install-python%)
+	find $(DBGROOT) ! -type d ! -name '*_d.so' | xargs rm -f
+	find $(DBGROOT) -depth -empty -print0 | xargs -r0 rmdir
 
-install-python%:
-	python$* setup.py install --root $(CURDIR)/debian/python-pyxattr --install-layout=deb
-	python$*-dbg setup.py install --root $(CURDIR)/debian/python-pyxattr-dbg --install-layout=deb
+install-python2%:
+	python2$* setup.py install --root $(PKGROOT) --install-layout=deb
+	python2$*-dbg setup.py install --root $(DBGROOT) --install-layout=deb
+
+install-python3%:
+	python3$* setup.py install --root $(PKG3ROOT) --install-layout=deb
+	python3$*-dbg setup.py install --root $(DBG3ROOT) --install-layout=deb
 
 # Build architecture-dependent files here.
 binary-arch: build install
@@ -53,11 +64,15 @@ binary-arch: build install
 	dh_installdocs
 	dh_sphinxdoc
 	dh_strip -ppython-pyxattr --dbg-package=python-pyxattr-dbg
-	rm -rf debian/python-pyxattr-dbg/usr/share/doc/python-pyxattr-dbg
-	ln -s python-pyxattr debian/python-pyxattr-dbg/usr/share/doc/python-pyxattr-dbg
+	dh_strip -ppython3-pyxattr --dbg-package=python3-pyxattr-dbg
+	rm -rf $(DBGROOT)/usr/share/doc/python-pyxattr-dbg
+	ln -s python-pyxattr $(DBGROOT)/usr/share/doc/python-pyxattr-dbg
+	rm -rf $(DBG3ROOT)/usr/share/doc/python3-pyxattr-dbg
+	ln -s python3-pyxattr $(DBG3ROOT)/usr/share/doc/python3-pyxattr-dbg
 	dh_compress -X.js
 	dh_fixperms
 	dh_python2
+	dh_python3
 	dh_installdeb
 	dh_shlibdeps
 	dh_gencontrol
