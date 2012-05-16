@@ -8,7 +8,7 @@ Build-Depends: debhelper (>= 7),
  libattr1-dev, python-setuptools, python3-setuptools,
  python-sphinx (>= 1.0.7+dfsg) | python3-sphinx
 Standards-Version: 3.9.3
-Homepage: http://pyxattr.sourceforge.net/
+Homepage: http://pyxattr.k1024.org/
 Vcs-Browser: http://git.k1024.org/debian-pyxattr.git
 Vcs-Git: git://git.k1024.org/debian-pyxattr.git
 X-Python-Version: >= 2.4
