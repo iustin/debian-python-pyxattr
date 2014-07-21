@@ -1,3 +1,11 @@
+python-pyxattr (0.5.3-1) unstable; urgency=medium
+
+  * New upstream releases: speedup, changes in handling invalid file names
+  * Standards version 3.9.5 (no changes needed)
+  * Update watch file
+
+ -- Iustin Pop <iustin@debian.org>  Mon, 21 Jul 2014 05:03:58 +0200
+
 python-pyxattr (0.5.1-1) unstable; urgency=low
 
   * New upstream bug-fix release, fixing reference leaks and potential
