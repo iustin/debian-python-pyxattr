@@ -1,12 +1,15 @@
 #!/usr/bin/python
 
 import distutils
-from setuptools import setup, Extension
+try:
+  from setuptools import setup, Extension
+except ImportError:
+  from distutils.core import setup, Extension
 
 long_desc = """This is a C extension module for Python which
 implements extended attributes manipulation. It is a wrapper on top
 of the attr C library - see attr(5)."""
-version = "0.5.1"
+version = "0.5.2"
 author = "Iustin Pop"
 author_email = "iusty@k1024.org"
 macros = [
@@ -25,7 +28,9 @@ setup(name = "pyxattr",
       license = "LGPL",
       ext_modules = [Extension("xattr", ["xattr.c"],
                                libraries=["attr"],
-                               define_macros=macros)],
+                               define_macros=macros,
+                               extra_compile_args=["-Wall", "-Werror"],
+                               )],
       test_suite = "test",
       platforms = ["Linux"],
       )
