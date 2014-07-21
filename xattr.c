@@ -147,7 +147,13 @@ static int convert_obj(PyObject *myobj, target_t *tgt, int nofollow) {
         tgt->type = nofollow ? T_LINK : T_PATH;
         tgt->tmp = \
             PyUnicode_AsEncodedString(myobj,
-                                      Py_FileSystemDefaultEncoding, "strict");
+                                      Py_FileSystemDefaultEncoding,
+#ifdef IS_PY3K
+                                      "surrogateescape"
+#else
+                                      "strict"
+#endif
+                                      );
         if(tgt->tmp == NULL)
             return -1;
         tgt->name = PyBytes_AS_STRING(tgt->tmp);
@@ -464,6 +470,11 @@ get_all(PyObject *self, PyObject *args, PyObject *keywds)
 
     if(nalloc == -1) {
         res = PyErr_SetFromErrno(PyExc_IOError);
+        goto freetgt;
+    }
+
+    if(nalloc == 0) {
+        res = PyList_New(0);
         goto freetgt;
     }
 
@@ -864,6 +875,11 @@ pylistxattr(PyObject *self, PyObject *args)
         goto freetgt;
     }
 
+    if(nalloc == 0) {
+        mylist = PyList_New(0);
+        goto freetgt;
+    }
+
     /* Try to allocate the memory, using Python's allocator */
     if((buf = PyMem_Malloc(nalloc)) == NULL) {
         mylist = PyErr_NoMemory();
@@ -961,6 +977,11 @@ xattr_list(PyObject *self, PyObject *args, PyObject *keywds)
     /* Find out the needed size of the buffer */
     if((nalloc = _list_obj(&tgt, NULL, 0)) == -1) {
         res = PyErr_SetFromErrno(PyExc_IOError);
+        goto freetgt;
+    }
+
+    if(nalloc == 0) {
+        res = PyList_New(0);
         goto freetgt;
     }
 
