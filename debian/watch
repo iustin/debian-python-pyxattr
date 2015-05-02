@@ -2,4 +2,5 @@
 version=3
 
 # the package is located on my own site, github deprecated downloads
-http://pyxattr.k1024.org/downloads/pyxattr-(.+).tar.gz
+opts=pgpsigurlmangle=s/$/.asc/ \
+  http://pyxattr.k1024.org/downloads/pyxattr-(.+).tar.gz
