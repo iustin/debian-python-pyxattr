@@ -8,7 +8,7 @@ Iustin Pop, <iusty@k1024.org>
 Wed, 12 Aug 2009 21:58:36 +0200
 --- a/xattr.c
 +++ b/xattr.c
-@@ -444,7 +444,11 @@
+@@ -529,7 +529,11 @@
                      }
                      nalloc = nval;
                      continue;
