@@ -2,7 +2,7 @@ Source: python-pyxattr
 Section: python
 Priority: optional
 Maintainer: Iustin Pop <iustin@debian.org>
-Build-Depends: debhelper (>= 7),
+Build-Depends: debhelper (>= 7), dh-python,
  python (>= 2.6.6-3~), python-all-dev (>= 2.6.6-3~), python-all-dbg,
  python3-all, python3-all-dev, python3-all-dbg,
  libattr1-dev, python-setuptools, python3-setuptools,
