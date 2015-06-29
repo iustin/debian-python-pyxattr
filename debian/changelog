@@ -1,8 +1,8 @@
 python-pyxattr (0.5.3-2) unstable; urgency=medium
 
-  * Fix building with Sphinx 1.3
+  * Fix building with Sphinx 1.3 (Closes: #787848).
 
- -- Iustin Pop <iustin@debian.org>  Mon, 29 Jun 2015 21:34:12 +0200
+ -- Iustin Pop <iustin@debian.org>  Mon, 29 Jun 2015 21:37:39 +0200
 
 python-pyxattr (0.5.3-1) unstable; urgency=medium
 
