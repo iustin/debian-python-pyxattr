@@ -1,10 +1,10 @@
 Metadata-Version: 1.1
 Name: pyxattr
-Version: 0.5.3
+Version: 0.5.4
 Summary: Filesystem extended attributes for python
 Home-page: http://pyxattr.k1024.org/
 Author: Iustin Pop
-Author-email: iusty@k1024.org
+Author-email: iustin@k1024.org
 License: LGPL
 Download-URL: http://pyxattr.k1024.org/downloads/
 Description: This is a C extension module for Python which
