@@ -2,7 +2,7 @@ COPYING
 MANIFEST.in
 Makefile
 NEWS
-README
+README.rst
 setup.cfg
 setup.py
 xattr.c
