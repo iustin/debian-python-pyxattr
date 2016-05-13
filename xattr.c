@@ -174,15 +174,17 @@ static int merge_ns(const char *ns, const char *name,
                     const char **result, char **buf) {
     if(ns != NULL && *ns != '\0') {
         int cnt;
+        /* The value of new_size is related to/must be kept in-sync
+           with the format string below */
         size_t new_size = strlen(ns) + 1 + strlen(name) + 1;
         if((*buf = PyMem_Malloc(new_size)) == NULL) {
             PyErr_NoMemory();
             return -1;
         }
         cnt = snprintf(*buf, new_size, "%s.%s", ns, name);
-        if(cnt > new_size || cnt < 0) {
+        if((size_t) cnt >= new_size || cnt < 0) {
             PyErr_SetString(PyExc_ValueError,
-                            "can't format the attribute name");
+                            "unexpected: can't format the attribute name");
             PyMem_Free(*buf);
             return -1;
         }
@@ -549,7 +551,11 @@ get_all(PyObject *self, PyObject *args, PyObject *keywds)
                     buf_val = buf_val_tmp;
                     nalloc = realloc_size;
                     continue;
-                } else if(errno == ENODATA || errno == ENOATTR) {
+                } else if(
+#ifdef ENODATA
+                          errno == ENODATA ||
+#endif
+                          errno == ENOATTR) {
                     /* this attribute has gone away since we queried
                        the attribute list */
                     missing = 1;
