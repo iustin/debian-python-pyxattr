@@ -9,7 +9,7 @@ except ImportError:
 long_desc = """This is a C extension module for Python which
 implements extended attributes manipulation. It is a wrapper on top
 of the attr C library - see attr(5)."""
-version = "0.5.5"
+version = "0.5.6"
 author = "Iustin Pop"
 author_email = "iustin@k1024.org"
 macros = [
@@ -29,7 +29,7 @@ setup(name = "pyxattr",
       ext_modules = [Extension("xattr", ["xattr.c"],
                                libraries=["attr"],
                                define_macros=macros,
-                               extra_compile_args=["-Wall", "-Werror"],
+                               extra_compile_args=["-Wall", "-Werror", "-Wsign-compare"],
                                )],
       test_suite = "test",
       platforms = ["Linux"],
