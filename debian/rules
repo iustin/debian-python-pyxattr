@@ -24,4 +24,10 @@ override_dh_strip:
 	dh_strip -ppython3-pyxattr --dbgsym-migration='python3-pyxattr-dbg (<< 0.5.6-1~)'
 
 override_dh_auto_test:
-	echo "Tests need an xattr-enabled filesystem, not running by default"
+	@echo "Tests need an xattr-enabled filesystem, not running by default"
+
+override_dh_installdocs:
+	dh_installdocs -A README.rst
+
+override_dh_installchangelogs:
+	dh_installchangelogs -A NEWS
