@@ -67,12 +67,8 @@ binary-arch: build install
 	dh_installchangelogs
 	dh_installdocs
 	dh_sphinxdoc
-	dh_strip -ppython-pyxattr --dbg-package=python-pyxattr-dbg
-	dh_strip -ppython3-pyxattr --dbg-package=python3-pyxattr-dbg
-	rm -rf $(DBGROOT)/usr/share/doc/python-pyxattr-dbg
-	ln -s python-pyxattr $(DBGROOT)/usr/share/doc/python-pyxattr-dbg
-	rm -rf $(DBG3ROOT)/usr/share/doc/python3-pyxattr-dbg
-	ln -s python3-pyxattr $(DBG3ROOT)/usr/share/doc/python3-pyxattr-dbg
+	dh_strip -ppython-pyxattr --dbgsym-migration='python-pyxattr-dbg (<< 0.5.6-1~)'
+	dh_strip -ppython3-pyxattr --dbgsym-migration='python3-pyxattr-dbg (<< 0.5.6-1~)'
 	dh_compress -X.js
 	dh_fixperms
 	dh_python2
