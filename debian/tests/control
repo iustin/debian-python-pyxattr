@@ -1,0 +1,3 @@
+Tests: simple run-testsuite-if-attrs-enabled
+Depends: @, attr
+Restrictions: allow-stderr
