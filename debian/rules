@@ -16,9 +16,15 @@ include /usr/share/dpkg/buildflags.mk
 %:
 	dh $@ --with python2,python3,sphinxdoc --buildsystem=pybuild
 
+# Also build the documentation
 override_dh_auto_build:
 	dh_auto_build
 	PYTHONPATH=. http_proxy='127.0.0.1:9' make doc
+
+# ... and clean it
+override_dh_auto_clean:
+	dh_auto_clean
+	$(MAKE) clean
 
 override_dh_strip:
 	dh_strip -ppython-pyxattr --dbgsym-migration='python-pyxattr-dbg (<< 0.5.6-1~)'
