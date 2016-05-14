@@ -7,6 +7,7 @@
 export DH_OPTIONS
 
 export PYBUILD_NAME = pyxattr
+export PYBUILD_DISABLE = test
 
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all,-pie
 DPKG_EXPORT_BUILDFLAGS = 1
@@ -22,9 +23,6 @@ override_dh_auto_build:
 override_dh_strip:
 	dh_strip -ppython-pyxattr --dbgsym-migration='python-pyxattr-dbg (<< 0.5.6-1~)'
 	dh_strip -ppython3-pyxattr --dbgsym-migration='python3-pyxattr-dbg (<< 0.5.6-1~)'
-
-override_dh_auto_test:
-	@echo "Tests need an xattr-enabled filesystem, not running by default"
 
 override_dh_installdocs:
 	dh_installdocs -A README.rst
