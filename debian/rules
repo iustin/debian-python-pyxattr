@@ -27,11 +27,13 @@ override_dh_auto_clean:
 	$(MAKE) clean
 
 override_dh_strip:
-	dh_strip -ppython-pyxattr --dbgsym-migration='python-pyxattr-dbg (<< 0.5.6-1~)'
-	dh_strip -ppython3-pyxattr --dbgsym-migration='python3-pyxattr-dbg (<< 0.5.6-1~)'
+	dh_strip -ppython-pyxattr --dbg-package=python-pyxattr-dbg
+	dh_strip -ppython3-pyxattr --dbg-package=python3-pyxattr-dbg
 
 override_dh_installdocs:
-	dh_installdocs -A README.rst
+	dh_installdocs --link-doc=python-pyxattr -ppython-pyxattr-dbg
+	dh_installdocs --link-doc=python3-pyxattr -ppython3-pyxattr-dbg
+	dh_installdocs -A --remaining-packages README.rst
 
 override_dh_installchangelogs:
 	dh_installchangelogs -A NEWS

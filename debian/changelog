@@ -11,14 +11,13 @@ python-pyxattr (0.5.6-1) unstable; urgency=medium
     build)
   * Migrate debian/copyright to DEP5-style
   * Switch debian packaging repo over to Alioth
-  * Move from manual to automatic debug packages
   * Switch build system to dh and pybuild
   * Split the documentation into a separate package (Closes: #725419);
     note that the path to the documentation has now changed
   * Add autopkgtest testsuite; this would have helped the issue found by
     RedHat much earlier, since Debian runs on more platforms
 
- -- Iustin Pop <iustin@debian.org>  Sat, 14 May 2016 22:36:51 +0200
+ -- Iustin Pop <iustin@debian.org>  Sat, 14 May 2016 23:31:34 +0200
 
 python-pyxattr (0.5.3-2) unstable; urgency=medium
 
