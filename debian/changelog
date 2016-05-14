@@ -2,7 +2,7 @@ python-pyxattr (0.5.6-1) unstable; urgency=medium
 
   * Imported Upstream versions 0.5.4, 0.5.5 and 0.5.6; main changes:
     - fix multiple memory leaks in error handling paths
-    - improve error message in case attributes dissapear during retrieval
+    - improve error message in case attributes disappear during retrieval
     - fix actual int/size_t issues (https://bugzilla.redhat.com/1127310)
     - fix potential sign-compare issues (code is -Wconversion clean now)
     - fix potential name truncation in merge_ns()
