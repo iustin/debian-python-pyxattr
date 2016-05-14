@@ -19,6 +19,10 @@ DBGROOT=$(CURDIR)/debian/python-pyxattr-dbg
 PKG3ROOT=$(CURDIR)/debian/python3-pyxattr
 DBG3ROOT=$(CURDIR)/debian/python3-pyxattr-dbg
 
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all,-pie
+DPKG_EXPORT_BUILDFLAGS = 1
+include /usr/share/dpkg/buildflags.mk
+
 build: build-arch build-indep
 	touch $@
 
