@@ -23,6 +23,8 @@ Description: module for manipulating filesystem extended attributes
  pyxattr is a Python interface to the libattr library. It allows
  manipulation of the filesystem extended attributes present in some
  operating systems (GNU/Linux included).
+ .
+ This package contains the library for Python 2.
 
 Package: python3-pyxattr
 Architecture: any
@@ -34,5 +36,4 @@ Description: module for manipulating filesystem extended attributes (Python3)
  manipulation of the filesystem extended attributes present in some
  operating systems (GNU/Linux included).
  .
- This package contains the extension built for the Python3
- interpreter.
+ This package contains the library for Python 3.
