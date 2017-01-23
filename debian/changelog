@@ -1,4 +1,4 @@
-python-pyxattr (0.6.0-1) UNRELEASED; urgency=medium
+python-pyxattr (0.6.0-1) unstable; urgency=medium
 
   * New upstream release, mainly fixing a race condition when
     listing/reading attributes during concurrent modifications (which
@@ -6,7 +6,7 @@ python-pyxattr (0.6.0-1) UNRELEASED; urgency=medium
     impacting Debian)
   * Fixup autopkgtests to also work when building the packages
 
- -- Iustin Pop <iustin@debian.org>  Mon, 23 Jan 2017 23:24:49 +0100
+ -- Iustin Pop <iustin@debian.org>  Mon, 23 Jan 2017 23:35:45 +0100
 
 python-pyxattr (0.5.6-1) unstable; urgency=medium
 
