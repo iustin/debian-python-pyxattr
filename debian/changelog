@@ -1,3 +1,12 @@
+python-pyxattr (0.6.0-2) unstable; urgency=medium
+
+  * Fixup building on hurd and kfreebsd; while neither of these
+    architectures have proper xattr support, the package was present and
+    importable on them previously (and hurd has some very basic support
+    for xattrs)
+
+ -- Iustin Pop <iustin@debian.org>  Thu, 26 Jan 2017 00:30:55 +0100
+
 python-pyxattr (0.6.0-1) unstable; urgency=medium
 
   * New upstream release, mainly fixing a race condition when
