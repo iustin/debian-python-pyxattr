@@ -25,6 +25,20 @@ Description: module for manipulating filesystem extended attributes
  .
  This package contains the library for Python 2.
 
+Package: python-pyxattr-dbg
+Section: debug
+Priority: extra
+Architecture: any
+Depends: python-pyxattr (= ${binary:Version}), python-dbg, ${shlibs:Depends},
+ ${misc:Depends}, ${python:Depends}
+Provides: ${python:Provides}
+Description: module for manipulating filesystem extended attributes (debug extension)
+ pyxattr is a Python interface to the libattr library. It allows
+ manipulation of the filesystem extended attributes present in some
+ operating systems (GNU/Linux included).
+ .
+ This package contains the library for the Python 2 debug interpreter.
+
 Package: python3-pyxattr
 Architecture: any
 Depends: ${python3:Depends}, ${shlibs:Depends}, ${misc:Depends}
@@ -36,6 +50,20 @@ Description: module for manipulating filesystem extended attributes (Python3)
  operating systems (GNU/Linux included).
  .
  This package contains the library for Python 3.
+
+Package: python3-pyxattr-dbg
+Section: debug
+Priority: extra
+Architecture: any
+Depends: python3-pyxattr (= ${binary:Version}), python3-dbg,
+ ${shlibs:Depends}, ${misc:Depends}, ${python3:Depends}
+Provides: ${python3:Provides}
+Description: module for manipulating filesystem extended attributes (Python3 debug version)
+ pyxattr is a Python interface to the libattr library. It allows
+ manipulation of the filesystem extended attributes present in some
+ operating systems (GNU/Linux included).
+ .
+ This package contains the library for the Python 3 debug interpreter.
 
 Package: python-pyxattr-doc
 Architecture: all
