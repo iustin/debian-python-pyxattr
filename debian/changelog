@@ -1,3 +1,17 @@
+python-pyxattr (0.6.1-1) unstable; urgency=medium
+
+  * New upstream release, with two changes that affect Linux and Debian:
+    - Drop the use of the `attr` library, and instead switch to the glibc
+      header `sys/xattr.h`, which is provided for a really long time now
+      (since glibc 2.3)
+    - Release the GIL when performing I/O, which can improve performance
+      significantly on network or slow filesystems; slowdown on fast
+      filesystems should be minimal (0-5%, in many cases negligible)
+  * Usual updates to the debian packaging (new standards version, added
+    rules-requires-root: no, debhelper compat version, etc.)
+
+ -- Iustin Pop <iustin@debian.org>  Sun, 28 Oct 2018 20:18:55 +0100
+
 python-pyxattr (0.6.0-2) unstable; urgency=medium
 
   * Fixup building on hurd and kfreebsd; while neither of these
