@@ -11,8 +11,6 @@ Standards-Version: 3.9.8
 Homepage: https://pyxattr.k1024.org/
 Vcs-Browser: https://salsa.debian.org/debian/python-pyxattr
 Vcs-Git: https://salsa.debian.org/debian/python-pyxattr.git
-X-Python-Version: >= 2.4
-X-Python3-Version: >= 3.0
 
 Package: python-pyxattr
 Architecture: any
