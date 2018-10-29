@@ -10,7 +10,7 @@ python-pyxattr (0.6.1-1) unstable; urgency=medium
   * Usual updates to the debian packaging (new standards version, added
     rules-requires-root: no, debhelper compat version, etc.)
 
- -- Iustin Pop <iustin@debian.org>  Sun, 28 Oct 2018 20:18:55 +0100
+ -- Iustin Pop <iustin@debian.org>  Mon, 29 Oct 2018 21:45:20 +0100
 
 python-pyxattr (0.6.0-2) unstable; urgency=medium
 
