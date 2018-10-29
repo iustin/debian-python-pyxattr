@@ -27,7 +27,6 @@ Description: module for manipulating filesystem extended attributes
 
 Package: python-pyxattr-dbg
 Section: debug
-Priority: extra
 Architecture: any
 Depends: python-pyxattr (= ${binary:Version}), python-dbg, ${shlibs:Depends},
  ${misc:Depends}, ${python:Depends}
@@ -53,7 +52,6 @@ Description: module for manipulating filesystem extended attributes (Python3)
 
 Package: python3-pyxattr-dbg
 Section: debug
-Priority: extra
 Architecture: any
 Depends: python3-pyxattr (= ${binary:Version}), python3-dbg,
  ${shlibs:Depends}, ${misc:Depends}, ${python3:Depends}
