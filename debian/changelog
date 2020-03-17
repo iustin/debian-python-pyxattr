@@ -1,8 +1,10 @@
 python-pyxattr (0.6.1-2) UNRELEASED; urgency=medium
 
   * Drop python2 support; Closes: #938107
+  * debian/patches/easy-doc.patch
+    - remove dependency between building ext and building doc
 
- -- Sandro Tosi <morph@debian.org>  Tue, 17 Mar 2020 11:56:32 -0400
+ -- Sandro Tosi <morph@debian.org>  Tue, 17 Mar 2020 12:24:32 -0400
 
 python-pyxattr (0.6.1-1) unstable; urgency=medium
 
