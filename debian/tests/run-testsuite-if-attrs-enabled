@@ -1,17 +1,17 @@
 #!/bin/sh
 
-TESTFILE="$ADTTMP/foo"
+TESTFILE="$AUTOPKGTEST_TMP/foo"
 
 touch "$TESTFILE"
 
 if setfattr -n user.foo -v bar "$TESTFILE"; then
-  echo "Temporary directory '$ADTTMP' has extended attributes, running tests"
-  export TEST_DIR="$ADTTMP"
+  echo "Temporary directory '$AUTOPKGTEST_TMP' has extended attributes, running tests"
+  export TEST_DIR="$AUTOPKGTEST_TMP"
   echo "* testing Python 3"
   python3 test/test_xattr.py
   echo "* testing Python 3 debug package"
   python3-dbg test/test_xattr.py
 else
-  echo "Temporary directory '$ADTTMP' doesn't have extended attributes enabled"
+  echo "Temporary directory '$AUTOPKGTEST_TMP' doesn't have extended attributes enabled"
   echo "Skipping the tests :("
 fi
