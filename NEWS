@@ -1,6 +1,44 @@
 News
 ====
 
+Version 0.7.2
+-------------
+
+*Sun, 29 Nov 2020*
+
+Minor release:
+
+* Expand testing by adding better mixed-access checks (e.g. set via
+  symlink and read on file) and by not leaking resources during tests.
+* Enable testing with Python 3.9 and confirm compatibility with it.
+* Fix documentation building with Sphinx 3.0+.
+
+Version 0.7.1
+-------------
+
+*released Tue, 26 Nov 2019*
+
+Typo fix release in the bug tracker link :/
+
+Version 0.7.0
+-------------
+
+*released Tue, 26 Nov 2019*
+
+Major change: drop compatibility with Python 2, which allows significant
+code cleanups.
+
+Other changes:
+
+* Switch internal implementation of argument parsing to a built-in one
+  (`PyUnicode_FSConverter`), which brings automatic support for
+  path-like objects in Python 3.6+ (#20), and also a more uniform
+  handling of Unicode path arguments with respect to other Python code.
+* Fix missing error check in list operations in `get_all` (#17).
+* Switch test library to pytest; not that a reasonable recent version is
+  needed. Additionally, expand test coverage, although not directly
+  visible in actual coverage reports…
+
 Version 0.6.1
 -------------
 

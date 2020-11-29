@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 import distutils
 import platform
@@ -10,7 +10,7 @@ except ImportError:
 long_desc = """This is a C extension module for Python which
 implements extended attributes manipulation. It is a wrapper on top
 of the attr C library - see attr(5)."""
-version = "0.6.1"
+version = "0.7.2"
 author = "Iustin Pop"
 author_email = "iustin@k1024.org"
 libraries = []
@@ -33,6 +33,21 @@ setup(name = "pyxattr",
                                define_macros=macros,
                                extra_compile_args=["-Wall", "-Werror", "-Wsign-compare"],
                                )],
-      test_suite = "test",
       platforms = ["Linux"],
+      python_requires = ">=3.4",
+      project_urls={
+        "Bug Tracker": "https://github.com/iustin/pyxattr/issues",
+      },
+      classifiers = [
+        "Development Status :: 5 - Production/Stable",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: GNU Lesser General Public License v2 or later (LGPLv2+)",
+        "Programming Language :: Python :: 3 :: Only",
+        "Programming Language :: Python :: Implementation :: CPython",
+        "Programming Language :: Python :: Implementation :: PyPy",
+        "Operating System :: MacOS :: MacOS X",
+        "Operating System :: POSIX :: Linux",
+        "Topic :: Software Development :: Libraries :: Python Modules",
+        "Topic :: System :: Filesystems",
+      ]
       )
