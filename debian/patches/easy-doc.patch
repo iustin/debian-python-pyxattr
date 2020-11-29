@@ -1,8 +1,8 @@
 --- a/Makefile
 +++ b/Makefile
-@@ -15,7 +15,7 @@ all: doc test
+@@ -19,7 +19,7 @@
  $(MODNAME): xattr.c
- 	./setup.py build_ext --inplace
+ 	$(PYTHON) ./setup.py build_ext --inplace
  
 -$(DOCHTML)/index.html: $(MODNAME) $(RSTFILES)
 +$(DOCHTML)/index.html: $(RSTFILES)
