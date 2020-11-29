@@ -5,7 +5,7 @@ Maintainer: Iustin Pop <iustin@debian.org>
 Build-Depends: debhelper-compat (= 13), dh-python,
  python3-all, python3-all-dev, python3-all-dbg,
  python3-setuptools,
- python3-sphinx
+ python3-sphinx, python3-recommonmark
 Standards-Version: 4.5.1
 Homepage: https://pyxattr.k1024.org/
 Vcs-Browser: https://salsa.debian.org/debian/python-pyxattr
