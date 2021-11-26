@@ -1,11 +1,17 @@
-python-pyxattr (0.7.2-2) UNRELEASED; urgency=medium
+python-pyxattr (0.7.2-2) unstable; urgency=medium
 
+  [ Debian Janitor ]
   * Remove constraints unnecessary since buster:
     + python-pyxattr-doc: Drop versioned constraint on python-pyxattr in
       Replaces.
     + python-pyxattr-doc: Drop versioned constraint on python-pyxattr in Breaks.
 
- -- Debian Janitor <janitor@jelmer.uk>  Mon, 11 Oct 2021 14:06:56 -0000
+  [ Iustin Pop ]
+  * Remove debug package; no reverse deps, so straightforward (Closes:
+    #994366).
+  * Bump standards version (no changes needed).
+
+ -- Iustin Pop <iustin@debian.org>  Fri, 26 Nov 2021 20:08:27 +0100
 
 python-pyxattr (0.7.2-1) unstable; urgency=medium
 
