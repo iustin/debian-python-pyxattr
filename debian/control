@@ -42,8 +42,6 @@ Description: module for manipulating filesystem extended attributes (Python3 deb
 Package: python-pyxattr-doc
 Architecture: all
 Section: doc
-Replaces: python-pyxattr (<< 0.5.6-1)
-Breaks: python-pyxattr (<< 0.5.6-1)
 Depends: ${misc:Depends}, ${sphinxdoc:Depends}
 Multi-Arch: foreign
 Description: module for manipulating filesystem extended attributes (documentation)
