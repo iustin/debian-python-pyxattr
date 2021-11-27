@@ -10,8 +10,10 @@ python-pyxattr (0.7.2-2) unstable; urgency=medium
   * Remove debug package; no reverse deps, so straightforward (Closes:
     #994366).
   * Bump standards version (no changes needed).
+  * Fix double-building (pbuild) by adding an ignore for egg-info/PKG-INFO
+    files.
 
- -- Iustin Pop <iustin@debian.org>  Fri, 26 Nov 2021 20:08:27 +0100
+ -- Iustin Pop <iustin@debian.org>  Sat, 27 Nov 2021 01:13:39 +0100
 
 python-pyxattr (0.7.2-1) unstable; urgency=medium
 
