@@ -6,7 +6,7 @@ Build-Depends: debhelper-compat (= 13), dh-python,
  python3-all, python3-all-dev,
  python3-setuptools,
  python3-sphinx, python3-recommonmark
-Standards-Version: 4.6.0.1
+Standards-Version: 4.6.2
 Homepage: https://pyxattr.k1024.org/
 Vcs-Browser: https://salsa.debian.org/debian/python-pyxattr
 Vcs-Git: https://salsa.debian.org/debian/python-pyxattr.git
