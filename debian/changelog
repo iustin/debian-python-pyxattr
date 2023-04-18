@@ -1,4 +1,4 @@
-python-pyxattr (0.8.1-1) UNRELEASED; urgency=medium
+python-pyxattr (0.8.1-1) unstable; urgency=medium
 
   * Minor upstream release (mostly non-code).
   * Drop the suggests on the -dbg package, was remove a long time ago.
