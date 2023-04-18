@@ -12,7 +12,9 @@ Contents
    :maxdepth: 2
 
    readme.md
+   contributing.md
+   security.md
    module.rst
-   news.rst
+   news.md
 
 Also see the :ref:`search`.

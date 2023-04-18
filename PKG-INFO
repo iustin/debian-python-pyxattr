@@ -1,9 +1,9 @@
 Metadata-Version: 2.1
 Name: pyxattr
-Version: 0.8.0
+Version: 0.8.1
 Summary: Filesystem extended attributes for python
-Home-page: http://pyxattr.k1024.org/
-Download-URL: http://pyxattr.k1024.org/downloads/
+Home-page: https://pyxattr.k1024.org/
+Download-URL: https://pyxattr.k1024.org/downloads/
 Author: Iustin Pop
 Author-email: iustin@k1024.org
 License: LGPL
@@ -19,7 +19,7 @@ Classifier: Operating System :: MacOS :: MacOS X
 Classifier: Operating System :: POSIX :: Linux
 Classifier: Topic :: Software Development :: Libraries :: Python Modules
 Classifier: Topic :: System :: Filesystems
-Requires-Python: >=3.4
+Requires-Python: >=3.7
 License-File: COPYING
 
 This is a C extension module for Python which
