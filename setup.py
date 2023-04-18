@@ -9,7 +9,7 @@ except ImportError:
 long_desc = """This is a C extension module for Python which
 implements extended attributes manipulation. It is a wrapper on top
 of the attr C library - see attr(5)."""
-version = "0.8.0"
+version = "0.8.1"
 author = "Iustin Pop"
 author_email = "iustin@k1024.org"
 libraries = []
@@ -24,8 +24,8 @@ setup(name = "pyxattr",
       long_description = long_desc,
       author = author,
       author_email = author_email,
-      url = "http://pyxattr.k1024.org/",
-      download_url = "http://pyxattr.k1024.org/downloads/",
+      url = "https://pyxattr.k1024.org/",
+      download_url = "https://pyxattr.k1024.org/downloads/",
       license = "LGPL",
       ext_modules = [Extension("xattr", ["xattr.c"],
                                libraries=libraries,
@@ -33,7 +33,7 @@ setup(name = "pyxattr",
                                extra_compile_args=["-Wall", "-Werror", "-Wsign-compare"],
                                )],
       platforms = ["Linux"],
-      python_requires = ">=3.4",
+      python_requires = ">=3.7",
       project_urls={
         "Bug Tracker": "https://github.com/iustin/pyxattr/issues",
       },
