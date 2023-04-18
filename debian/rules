@@ -30,4 +30,4 @@ override_dh_installdocs:
 	dh_installdocs -A --remaining-packages README.md
 
 override_dh_installchangelogs:
-	dh_installchangelogs -A NEWS
+	dh_installchangelogs -A NEWS.md
