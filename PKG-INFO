@@ -1,6 +1,6 @@
-Metadata-Version: 2.1
+Metadata-Version: 2.4
 Name: pyxattr
-Version: 0.8.1
+Version: 0.8.2
 Summary: Filesystem extended attributes for python
 Home-page: https://pyxattr.k1024.org/
 Download-URL: https://pyxattr.k1024.org/downloads/
@@ -21,6 +21,18 @@ Classifier: Topic :: Software Development :: Libraries :: Python Modules
 Classifier: Topic :: System :: Filesystems
 Requires-Python: >=3.7
 License-File: COPYING
+Dynamic: author
+Dynamic: author-email
+Dynamic: classifier
+Dynamic: description
+Dynamic: download-url
+Dynamic: home-page
+Dynamic: license
+Dynamic: license-file
+Dynamic: platform
+Dynamic: project-url
+Dynamic: requires-python
+Dynamic: summary
 
 This is a C extension module for Python which
 implements extended attributes manipulation. It is a wrapper on top
