@@ -1,5 +1,65 @@
 # News
 
+## Version 0.9.0
+
+*Wed, 09 Dec 2026*
+
+* Python 3.7 and 3.8 are no longer supported, the minimum version is
+  now 3.9 (for 3.7 and 3.8, use the 0.8.x releases). Python 3.15 and
+  PyPy 3.11 are now tested, while PyPy 3.7 to 3.9 no longer are.
+* Packaging and CI: add a `pyproject.toml`, so that pip and distribution
+  tools (e.g. Debian's pybuild) use the standard build interface instead
+  of the deprecated `setup.py install`. The license is now given as the
+  SPDX expression `LGPL-2.1-or-later` (PEP 639, which needs setuptools
+  77 or later to build) instead of the deprecated license classifier,
+  `make dist` now uses `python3 -m build --sdist --no-isolation`,
+  `-Werror` is no longer hardcoded in `setup.py` (warnings are enforced
+  in CI instead), and the obsolete distutils fallback and `bdist_rpm`
+  settings are gone. CI also now tests with a debug build of Python and
+  AddressSanitizer / UndefinedBehaviorSanitizer.
+* Errors are now raised and documented as `OSError` instead of its old
+  aliases `IOError` and `EnvironmentError` (both have referred to
+  `OSError` since Python 3.3, so existing code is unaffected).
+* Portability: use the Linux xattr functions on any OS based on GNU
+  libc (e.g. GNU/Hurd), not just Linux itself (PR #50, contributed by
+  Pino Toscano).
+* Documentation:
+  * switch the Markdown parser from the unmaintained `recommonmark` to
+    `myst-parser` (issue #43);
+  * fix the module docstring examples so they pass `doctest` (now run
+    in CI and via `make module-doctests`);
+  * use real Python type names in the docstrings (e.g. `bool` instead
+    of `boolean`), which removes the Sphinx warnings in nitpicky mode
+    (issue #27), and enable that mode by default;
+  * the README example now uses the current functions and shows that
+    names and values are returned as bytes, and the remaining Python 2
+    era wording is gone from the docstrings.
+* Tests: ignore attributes outside the namespace under test, which
+  the system can add to every new file (e.g. SELinux labels or default
+  ACLs), so the test suite no longer needs `TEST_IGNORE_XATTRS` for
+  them (issue #34).
+* Typing: ship PEP 561 type stubs (`xattr-stubs/__init__.pyi`) so type
+  checkers and editors know the signatures and `bytes` return types of
+  all functions and constants. Together with the README example
+  update above, this closes issue #40.
+* Fix a memory leak in `get_all` and `list`: when listing the
+  attributes failed (e.g. on a missing file, a dangling symlink or a
+  permission error), the buffer for the attribute names (at least 1 KiB)
+  was never freed. A long-running process calling these functions
+  repeatedly on such paths would slowly grow its memory use. The
+  deprecated `listxattr` was not affected.
+* Fix a reference leak in `set` and `remove`: when building the full
+  attribute name from the namespace failed (in practice only when out of
+  memory), the path argument was never released.
+* Fix a heap buffer over-read in `list`, `get_all` and the deprecated
+  `listxattr`: if a filesystem returned an attribute name list whose
+  last name was not NUL-terminated (the kernel passes this through
+  unchecked for some filesystems, e.g. 9p), the names were read past
+  the end of the returned data, possibly past the end of the buffer,
+  and heap memory of the calling process could end up in the returned
+  names. A list whose last name is not terminated now gets the
+  terminator added after the returned data.
+
 ## Version 0.8.2
 
 *Fri, 04 Dec 2026*
