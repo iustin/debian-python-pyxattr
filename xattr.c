@@ -23,14 +23,14 @@
 
 #define PY_SSIZE_T_CLEAN
 #include <Python.h>
-#if defined(__APPLE__) || defined(__linux__)
+#if defined(__APPLE__) || defined(__linux__) || defined(__GLIBC__)
 #include <sys/xattr.h>
 #endif
 #include <stdio.h>
 
 #define ITEM_DOC \
     ":param item: a string representing a file-name, a file-like\n" \
-    "    object, a file descriptor, or (in Python 3.6+) a path-like\n" \
+    "    object, a file descriptor, or a path-like\n" \
     "    object; this represents the file on which to act\n"
 
 #define NOFOLLOW_DOC \
@@ -38,7 +38,7 @@
     "    the file name given is a symbolic link, the\n" \
     "    function will operate on the symbolic link itself instead\n" \
     "    of its target; defaults to false\n" \
-    ":type nofollow: boolean, optional\n" \
+    ":type nofollow: bool\n" \
 
 #define NS_DOC \
     ":param namespace: if given, the attribute must not contain the\n" \
@@ -46,22 +46,26 @@
     ":type namespace: bytes\n"
 
 #define NAME_GET_DOC \
-    ":param string name: the attribute whose value to retrieve;\n" \
-    "    usually in the form of ``system.posix_acl`` or ``user.mime_type``\n"
+    ":param name: the attribute whose value to retrieve;\n" \
+    "    usually in the form of ``system.posix_acl`` or ``user.mime_type``\n" \
+    ":type name: str or bytes\n"
 
 #define NAME_SET_DOC \
-    ":param string name: the attribute whose value to set;\n" \
-    "    usually in the form of ``system.posix_acl`` or ``user.mime_type``\n"
+    ":param name: the attribute whose value to set;\n" \
+    "    usually in the form of ``system.posix_acl`` or ``user.mime_type``\n" \
+    ":type name: str or bytes\n"
 
 #define NAME_REMOVE_DOC \
-    ":param string name: the attribute to remove;\n" \
+    ":param name: the attribute to remove;\n" \
     "    usually in the form of ``system.posix_acl`` or \n" \
-    "    ``user.mime_type``\n"
+    "    ``user.mime_type``\n" \
+    ":type name: str or bytes\n"
 
 #define VALUE_DOC \
-    ":param string value: possibly with embedded NULLs; note that there\n" \
+    ":param value: possibly with embedded NULLs; note that there\n" \
     "    are restrictions regarding the size of the value, for\n" \
     "    example, for ext2/ext3, maximum size is the block size\n" \
+    ":type value: str or bytes\n" \
 
 #define FLAGS_DOC \
     ":param flags: if 0 or omitted the attribute will be\n" \
@@ -69,13 +73,19 @@
     "    will be created, giving an error if it already exists;\n" \
     "    if :const:`XATTR_REPLACE`, the attribute will be replaced,\n" \
     "    giving an error if it doesn't exist;\n" \
-    ":type flags: integer\n"
+    ":type flags: int\n"
 
 #define NS_CHANGED_DOC \
     ".. versionchanged:: 0.5.1\n" \
     "   The namespace argument, if passed, cannot be None anymore; to\n" \
     "   explicitly specify an empty namespace, pass an empty\n" \
-    "   string (byte string under Python 3)."
+    "   byte string."
+
+#define DOCTEST_SETUP \
+    ".. code-block:: python\n\n" \
+    "    >>> import xattr\n" \
+    "    >>> import tempfile\n" \
+    "    >>> f = tempfile.NamedTemporaryFile()\n"
 
 
 /* The initial I/O buffer size for list and get operations; if the
@@ -226,7 +236,7 @@ static inline int _fremovexattr(int filedes, const char *name) {
     return fremovexattr(filedes, name, 0);
 }
 
-#elif defined(__linux__)
+#elif defined(__linux__) || defined(__GLIBC__)
 #define _listxattr(path, list, size) listxattr(path, list, size)
 #define _llistxattr(path, list, size) llistxattr(path, list, size)
 #define _flistxattr(fd, list, size) flistxattr(fd, list, size)
@@ -349,7 +359,7 @@ static ssize_t _generic_get(buf_getter getter, target_t *tgt,
     if (io_errno != NULL) {            \
         *io_errno = errno;             \
     }                                  \
-    PyErr_SetFromErrno(PyExc_IOError); \
+    PyErr_SetFromErrno(PyExc_OSError); \
     return -1;                         \
   }
 
@@ -412,6 +422,47 @@ static ssize_t _generic_get(buf_getter getter, target_t *tgt,
   }
   return res;
 #undef EXIT_IOERROR
+}
+
+/* Lists the attribute names of an item, like _generic_get with
+ * _list_obj, but also guarantees that the returned data, unless
+ * empty, is NUL-terminated: either its last byte is a NUL, or the
+ * buffer holds one right after it.
+ *
+ * The list returned by the kernel should be a sequence of
+ * NUL-terminated names, but the kernel passes through what the
+ * filesystem returns, and some filesystems (e.g. 9p) don't check it.
+ * With the extra NUL, walking the names with strlen() can never go
+ * past the returned data: an unterminated last name simply ends there.
+ */
+static ssize_t _list_names(target_t *tgt, char **buffer, size_t *size,
+                           int *io_errno)
+  CPYCHECKER_NEGATIVE_RESULT_SETS_EXCEPTION;
+
+static ssize_t _list_names(target_t *tgt, char **buffer, size_t *size,
+                           int *io_errno) {
+  ssize_t res = _generic_get(_list_obj, tgt, NULL, buffer, size, io_errno);
+  if(res < 0) {
+    return res;
+  }
+  if(res == 0 || (*buffer)[res - 1] == '\0') {
+    /* Empty list (nothing to walk), or a well-formed one whose last
+       name is already terminated. */
+    return res;
+  }
+  if((size_t) res == *size) {
+    /* No room left for the terminator, grow by one byte. */
+    char *tmp_buf;
+    if(*size >= PY_SSIZE_T_MAX ||
+       (tmp_buf = PyMem_Realloc(*buffer, *size + 1)) == NULL) {
+      PyErr_NoMemory();
+      return -1;
+    }
+    *buffer = tmp_buf;
+    *size += 1;
+  }
+  (*buffer)[res] = '\0';
+  return res;
 }
 
 /*
@@ -495,18 +546,18 @@ static char __get_doc__[] =
     "Get the value of a given extended attribute.\n"
     "\n"
     "Example:\n"
-    "    >>> xattr.get('/path/to/file', 'user.comment')\n"
-    "    'test'\n"
-    "    >>> xattr.get('/path/to/file', 'comment', namespace=xattr.NS_USER)\n"
-    "    'test'\n"
+    DOCTEST_SETUP
+    "    >>> xattr.set(f.name, 'user.comment', 'test')\n"
+    "    >>> xattr.get(f.name, 'comment', namespace=xattr.NS_USER)\n"
+    "    b'test'\n"
     "\n"
     ITEM_DOC
     NAME_GET_DOC
     NOFOLLOW_DOC
     NS_DOC
     ":return: the value of the extended attribute (can contain NULLs)\n"
-    ":rtype: string\n"
-    ":raises EnvironmentError: caused by any system errors\n"
+    ":rtype: bytes\n"
+    ":raises OSError: caused by any system errors\n"
     "\n"
     ".. versionadded:: 0.4\n"
     NS_CHANGED_DOC
@@ -570,23 +621,25 @@ static char __get_all_doc__[] =
     "and the corresponding value.\n"
     "Example:\n"
     "\n"
-    "    >>> xattr.get_all('/path/to/file')\n"
-    "    [('user.mime-type', 'plain/text'), ('user.comment', 'test'),\n"
-    "     ('system.posix_acl_access', '\\x02\\x00...')]\n"
-    "    >>> xattr.get_all('/path/to/file', namespace=xattr.NS_USER)\n"
-    "    [('mime-type', 'plain/text'), ('comment', 'test')]\n"
+    DOCTEST_SETUP
+    "    >>> xattr.set(f.name, 'user.mime-type', 'text/plain')\n"
+    "    >>> xattr.set(f.name, 'user.comment', 'test file')\n"
+    "    >>> sorted(xattr.get_all(f.name))\n"
+    "    [(b'user.comment', b'test file'), (b'user.mime-type', b'text/plain')]\n"
+    "    >>> sorted(xattr.get_all(f.name, namespace=xattr.NS_USER))\n"
+    "    [(b'comment', b'test file'), (b'mime-type', b'text/plain')]\n"
     "\n"
     ITEM_DOC
     ":keyword namespace: an optional namespace for filtering the\n"
     "   attributes; for example, querying all user attributes can be\n"
     "   accomplished by passing namespace=:const:`NS_USER`\n"
-    ":type namespace: string\n"
+    ":type namespace: bytes\n"
     NOFOLLOW_DOC
     ":return: list of tuples (name, value); note that if a namespace\n"
     "   argument was passed, it (and the separator) will be stripped from\n"
     "   the names returned\n"
-    ":rtype: list\n"
-    ":raises EnvironmentError: caused by any system errors\n"
+    ":rtype: list[(bytes, bytes)]\n"
+    ":raises OSError: caused by any system errors\n"
     "\n"
     ".. note:: Since reading the whole attribute list is not an atomic\n"
     "   operation, it might be possible that attributes are added\n"
@@ -623,12 +676,12 @@ get_all(PyObject *self, PyObject *args, PyObject *keywds)
 
     res = NULL;
     /* Compute first the list of attributes */
-    nlist = _generic_get(_list_obj, &tgt, NULL, &buf_list,
-                         &nalloc, &io_errno);
+    nlist = _list_names(&tgt, &buf_list, &nalloc, &io_errno);
     if (nlist == -1) {
       /* We can't handle any errors, and the Python error is already
-         set, just bail out. */
-      goto free_tgt;
+         set, just bail out (but free the buffer, which _generic_get
+         leaves allocated even on failure). */
+      goto free_buf_list;
     }
 
     /* Create the list which will hold the result. */
@@ -677,8 +730,6 @@ get_all(PyObject *self, PyObject *args, PyObject *keywds)
 
  free_buf_list:
     PyMem_Free(buf_list);
-
- free_tgt:
     free_tgt(&tgt);
 
     /* Return the result */
@@ -744,7 +795,7 @@ pysetxattr(PyObject *self, PyObject *args)
     free_tgt(&tgt);
 
     if(nret == -1) {
-        res = PyErr_SetFromErrno(PyExc_IOError);
+        res = PyErr_SetFromErrno(PyExc_OSError);
         goto free_arg;
     }
 
@@ -765,9 +816,9 @@ static char __set_doc__[] =
     "\n"
     "Example:\n"
     "\n"
-    "    >>> xattr.set('/path/to/file', 'user.comment', 'test')\n"
-    "    >>> xattr.set('/path/to/file', 'comment', 'test',"
-    " namespace=xattr.NS_USER)\n"
+    DOCTEST_SETUP
+    "    >>> xattr.set(f.name, 'user.comment', 'test')\n"
+    "    >>> xattr.set(f.name, 'comment', 'test', namespace=xattr.NS_USER)\n"
     "\n"
     ITEM_DOC
     NAME_SET_DOC
@@ -776,7 +827,7 @@ static char __set_doc__[] =
     NOFOLLOW_DOC
     NS_DOC
     ":returns: None\n"
-    ":raises EnvironmentError: caused by any system errors\n"
+    ":raises OSError: caused by any system errors\n"
     "\n"
     ".. versionadded:: 0.4\n"
     NS_CHANGED_DOC
@@ -821,6 +872,7 @@ xattr_set(PyObject *self, PyObject *args, PyObject *keywds)
     }
 
     if(merge_ns(ns, attrname, &full_name, &newname) < 0) {
+        free_tgt(&tgt);
         res = NULL;
         goto free_arg;
     }
@@ -833,7 +885,7 @@ xattr_set(PyObject *self, PyObject *args, PyObject *keywds)
     free_tgt(&tgt);
 
     if(nret == -1) {
-        res = PyErr_SetFromErrno(PyExc_IOError);
+        res = PyErr_SetFromErrno(PyExc_OSError);
         goto free_arg;
     }
 
@@ -886,7 +938,7 @@ pyremovexattr(PyObject *self, PyObject *args)
     free_tgt(&tgt);
 
     if(nret == -1) {
-        res = PyErr_SetFromErrno(PyExc_IOError);
+        res = PyErr_SetFromErrno(PyExc_OSError);
         goto free_arg;
     }
 
@@ -906,14 +958,20 @@ static char __remove_doc__[] =
     "\n"
     "Example:\n"
     "\n"
-    "    >>> xattr.remove('/path/to/file', 'user.comment')\n"
+    DOCTEST_SETUP
+    "    >>> xattr.set(f.name, 'user.comment', 'test')\n"
+    "    >>> xattr.list(f.name)\n"
+    "    [b'user.comment']\n"
+    "    >>> xattr.remove(f.name, 'user.comment')\n"
+    "    >>> xattr.list(f.name)\n"
+    "    []\n"
     "\n"
     ITEM_DOC
     NAME_REMOVE_DOC
     NOFOLLOW_DOC
     NS_DOC
     ":returns: None\n"
-    ":raises EnvironmentError: caused by any system errors\n"
+    ":raises OSError: caused by any system errors\n"
     "\n"
     ".. versionadded:: 0.4\n"
     NS_CHANGED_DOC
@@ -943,6 +1001,7 @@ xattr_remove(PyObject *self, PyObject *args, PyObject *keywds)
     }
 
     if(merge_ns(ns, attrname, &full_name, &name_buf) < 0) {
+        free_tgt(&tgt);
         res = NULL;
         goto free_arg;
     }
@@ -955,7 +1014,7 @@ xattr_remove(PyObject *self, PyObject *args, PyObject *keywds)
     free_tgt(&tgt);
 
     if(nret == -1) {
-        res = PyErr_SetFromErrno(PyExc_IOError);
+        res = PyErr_SetFromErrno(PyExc_OSError);
         goto free_arg;
     }
 
@@ -1000,7 +1059,7 @@ pylistxattr(PyObject *self, PyObject *args)
     if(convert_obj(myarg, &tgt, nofollow) < 0)
         return NULL;
 
-    nret = _generic_get(_list_obj, &tgt, NULL, &buf, &nalloc, NULL);
+    nret = _list_names(&tgt, &buf, &nalloc, NULL);
     if (nret == -1) {
       mylist = NULL;
       goto free_buf;
@@ -1044,10 +1103,12 @@ static char __list_doc__[] =
     "\n"
     "Example:\n"
     "\n"
-    "    >>> xattr.list('/path/to/file')\n"
-    "    ['user.test', 'user.comment', 'system.posix_acl_access']\n"
-    "    >>> xattr.list('/path/to/file', namespace=xattr.NS_USER)\n"
-    "    ['test', 'comment']\n"
+    DOCTEST_SETUP
+    "    >>> xattr.list(f.name, namespace=xattr.NS_USER)\n"
+    "    []\n"
+    "    >>> xattr.set(f.name, 'comment', 'test', namespace=xattr.NS_USER)\n"
+    "    >>> xattr.list(f.name, namespace=xattr.NS_USER)\n"
+    "    [b'comment']\n"
     "\n"
     ITEM_DOC
     NOFOLLOW_DOC
@@ -1056,8 +1117,8 @@ static char __list_doc__[] =
     "    argument was passed, it (and the separator) will be stripped\n"
     "    from the names\n"
     "    returned\n"
-    ":rtype: list\n"
-    ":raises EnvironmentError: caused by any system errors\n"
+    ":rtype: list[bytes]\n"
+    ":raises OSError: caused by any system errors\n"
     "\n"
     ".. versionadded:: 0.4\n"
     NS_CHANGED_DOC
@@ -1087,9 +1148,9 @@ xattr_list(PyObject *self, PyObject *args, PyObject *keywds)
     if(convert_obj(myarg, &tgt, nofollow) < 0) {
         goto free_arg;
     }
-    nret = _generic_get(_list_obj, &tgt, NULL, &buf, &nalloc, NULL);
+    nret = _list_names(&tgt, &buf, &nalloc, NULL);
     if (nret == -1) {
-      goto free_tgt;
+      goto free_buf;
     }
 
     /* Compute the number of attributes in the list */
@@ -1121,9 +1182,8 @@ xattr_list(PyObject *self, PyObject *args, PyObject *keywds)
  free_buf:
     /* Free the buffer, now it is no longer needed */
     PyMem_Free(buf);
-
- free_tgt:
     free_tgt(&tgt);
+
  free_arg:
 
     /* Return the result */
@@ -1163,20 +1223,22 @@ static char __xattr_doc__[] = \
     "    model by using keyword arguments\n"
     "\n"
     "Example: \n\n"
-    "  >>> import xattr\n"
-    "  >>> xattr.listxattr(\"file.txt\")\n"
-    "  ['user.mime_type']\n"
-    "  >>> xattr.getxattr(\"file.txt\", \"user.mime_type\")\n"
-    "  'text/plain'\n"
-    "  >>> xattr.setxattr(\"file.txt\", \"user.comment\", "
-    "\"Simple text file\")\n"
-    "  >>> xattr.listxattr(\"file.txt\")\n"
-    "  ['user.mime_type', 'user.comment']\n"
-    "  >>> xattr.removexattr (\"file.txt\", \"user.comment\")\n"
+    DOCTEST_SETUP
+    "    >>> xattr.set(f.name, 'mime_type', 'text/plain', namespace=xattr.NS_USER)\n"
+    "    >>> xattr.list(f.name, namespace=xattr.NS_USER)\n"
+    "    [b'mime_type']\n"
+    "    >>> xattr.get(f.name, 'user.mime_type')\n"
+    "    b'text/plain'\n"
+    "    >>> xattr.set(f.name, 'user.comment', 'Simple text file')\n"
+    "    >>> sorted(xattr.list(f.name, namespace=xattr.NS_USER))\n"
+    "    [b'comment', b'mime_type']\n"
+    "    >>> xattr.remove (f.name, 'user.comment')\n"
+    "    >>> xattr.list(f.name, namespace=xattr.NS_USER)\n"
+    "    [b'mime_type']\n"
     "\n"
     ".. note:: Most or all errors reported by the system while using\n"
     "   the ``xattr`` library will be reported by raising\n"
-    "   a :exc:`EnvironmentError`; under\n"
+    "   an :exc:`OSError`; under\n"
     "   Linux, the following ``errno`` values are used:\n"
     "\n"
     "   - ``ENODATA`` means that the attribute name is invalid\n"
@@ -1187,8 +1249,8 @@ static char __xattr_doc__[] = \
     "     mean an error in the xattr module itself)\n"
     "   - ``ENOSPC`` and ``EDQUOT`` are documented as meaning out of disk\n"
     "     space or out of disk space because of quota limits\n"
-    ".. note:: Under Python 3, the namespace argument is a byte string,\n"
-    "   not a unicode string.\n"
+    ".. note:: The namespace argument is a byte string, not a (unicode)\n"
+    "   string, and all return values are bytes, not strings.\n"
     "\n"
     ;
 
