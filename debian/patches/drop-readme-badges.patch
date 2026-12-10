@@ -1,0 +1,46 @@
+From: Iustin Pop <iustin@debian.org>
+Date: Thu, 10 Dec 2026 01:56:00 +0100
+Subject: Drop remote status badges from the README
+
+The README is included in the HTML documentation, where the badges
+would be loaded from external sites at view time (lintian:
+privacy-breach-generic).
+
+Forwarded: not-needed
+---
+ README.md     | 5 -----
+ doc/readme.md | 5 -----
+ 2 files changed, 10 deletions(-)
+
+diff --git a/README.md b/README.md
+index 30bb8c5..e577085 100644
+--- a/README.md
++++ b/README.md
+@@ -4,11 +4,6 @@ This is the pyxattr module, a Python extension module which gives access
+ to the extended attributes for filesystem objects available in some
+ operating systems.
+ 
+-[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/iustin/pyxattr/ci.yml?branch=main)](https://github.com/iustin/pyxattr/actions/workflows/ci.yml)
+-[![Codecov](https://img.shields.io/codecov/c/github/iustin/pyxattr)](https://codecov.io/gh/iustin/pyxattr)
+-[![Read the Docs](https://img.shields.io/readthedocs/pyxattr)](https://pyxattr.readthedocs.io/en/latest/?badge=latest)
+-[![PyPI](https://img.shields.io/pypi/v/pyxattr)](https://pypi.org/project/pyxattr/)
+-
+ Downloads: go to <https://pyxattr.k1024.org/downloads/>. The source
+ repository is at <https://github.com/iustin/pyxattr>.
+ 
+diff --git a/doc/readme.md b/doc/readme.md
+index 30bb8c5..e577085 100644
+--- a/doc/readme.md
++++ b/doc/readme.md
+@@ -4,11 +4,6 @@ This is the pyxattr module, a Python extension module which gives access
+ to the extended attributes for filesystem objects available in some
+ operating systems.
+ 
+-[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/iustin/pyxattr/ci.yml?branch=main)](https://github.com/iustin/pyxattr/actions/workflows/ci.yml)
+-[![Codecov](https://img.shields.io/codecov/c/github/iustin/pyxattr)](https://codecov.io/gh/iustin/pyxattr)
+-[![Read the Docs](https://img.shields.io/readthedocs/pyxattr)](https://pyxattr.readthedocs.io/en/latest/?badge=latest)
+-[![PyPI](https://img.shields.io/pypi/v/pyxattr)](https://pypi.org/project/pyxattr/)
+-
+ Downloads: go to <https://pyxattr.k1024.org/downloads/>. The source
+ repository is at <https://github.com/iustin/pyxattr>.
+ 
