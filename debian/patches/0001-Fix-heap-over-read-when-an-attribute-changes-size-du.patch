@@ -1,0 +1,120 @@
+From: Iustin Pop <iustin@k1024.org>
+Date: Sat, 14 Nov 2026 17:10:41 +0100
+Subject: Fix heap over-read when an attribute changes size during a read
+
+When reading a value or list, `_generic_get()` retries on ERANGE with a
+buffer sized by a size query (`getter(NULL, 0)`). If the attribute is
+empty at the time of that query, the buffer was resized to 0 bytes, and
+the retry passed size 0 to the syscall. For getxattr()/listxattr(), a
+zero size means "return the current size without copying", so if the
+attribute had become non-empty again in the meantime, the call returned
+its full length and the result was built from that many bytes of a
+0-byte buffer: a heap over-read, with the leaked memory returned to the
+caller as the attribute value (or parsed as attribute names). In
+get_all(), the zero size then persisted for the remaining attributes of
+the file.
+
+A process that can change the attribute concurrently (e.g. a local user
+setting xattrs on their own files while a backup tool running as root
+reads them) can win this race easily on multi-core machines.
+
+Fix this by only ever growing the buffer, to at least double its
+previous size on each retry, so the size passed to the getter is never
+zero and each retry makes progress. Also:
+
+- cap the number of retries, as a concurrently changing attribute could
+  otherwise keep the loop going indefinitely;
+- check for overflow before doubling the size;
+- reject any result larger than the buffer, as a last line of defence.
+
+This is GHSA-654c-pch2-4pcx.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ xattr.c | 63 +++++++++++++++++++++++++++++++++++++++++++++------------------
+ 1 file changed, 45 insertions(+), 18 deletions(-)
+
+diff --git a/xattr.c b/xattr.c
+index 31ad87f..cb539f6 100644
+--- a/xattr.c
++++ b/xattr.c
+@@ -86,6 +86,8 @@
+  * with this, so it seems worth doing.
+ */
+ #define ESTIMATE_ATTR_SIZE 1024
++/* Maximum number of buffer growths when reading a value or list. */
++#define MAX_GET_RETRIES 16
+ 
+ typedef enum {T_FD, T_PATH, T_LINK} target_e;
+ 
+@@ -361,27 +363,52 @@ static ssize_t _generic_get(buf_getter getter, target_t *tgt,
+     }
+   }
+   // Try to get the value, while increasing the buffer if too small.
++  int retries = 0;
+   while((res = getter(tgt, name, *buffer, *size)) == -1) {
+-    if(errno == ERANGE) {
+-      ssize_t realloc_size_s = getter(tgt, name, NULL, 0);
+-      /* ERANGE + proper size _should_ not fail, but... */
+-      if(realloc_size_s == -1) {
+-        EXIT_IOERROR();
+-      }
+-      size_t realloc_size = (size_t) realloc_size_s;
+-      char *tmp_buf;
+-      if((tmp_buf = PyMem_Realloc(*buffer, realloc_size)) == NULL) {
+-        PyErr_NoMemory();
+-        return -1;
+-      }
+-      *buffer = tmp_buf;
+-      *size = realloc_size;
+-      continue;
+-    } else {
+-      /* else we're dealing with a different error, which we
+-         don't know how to handle nicely, so we return */
++    if(errno != ERANGE) {
++      /* A different error, which we don't know how to handle nicely,
++         so we return. */
++      EXIT_IOERROR();
++    }
++    /* The value can change size concurrently (another process setting
++       it), so bound the number of attempts. */
++    if(++retries > MAX_GET_RETRIES) {
++      errno = ERANGE;
+       EXIT_IOERROR();
+     }
++    /* Size query only: with a NULL buffer and size 0, the getter
++       returns the current length of the value/list without copying
++       anything. The actual read is retried in the loop condition. */
++    ssize_t new_size_s = getter(tgt, name, NULL, 0);
++    if(new_size_s == -1) {
++      EXIT_IOERROR();
++    }
++    size_t new_size = (size_t) new_size_s;
++    /* Only ever grow the buffer: to the reported size, but at least
++       double the current one. Never shrinking means the size passed to
++       the getter is never zero (which would turn the call into a size
++       query), and doubling guarantees progress even if the reported
++       size is stale. */
++    if(*size > PY_SSIZE_T_MAX / 2) {
++      PyErr_NoMemory();
++      return -1;
++    }
++    if(new_size < *size * 2) {
++      new_size = *size * 2;
++    }
++    char *tmp_buf;
++    if((tmp_buf = PyMem_Realloc(*buffer, new_size)) == NULL) {
++      PyErr_NoMemory();
++      return -1;
++    }
++    *buffer = tmp_buf;
++    *size = new_size;
++  }
++  /* Defensive: never trust a result larger than the buffer. */
++  if((size_t) res > *size) {
++    PyErr_SetString(PyExc_SystemError,
++                    "xattr: syscall returned more data than the buffer size");
++    return -1;
+   }
+   return res;
+ #undef EXIT_IOERROR
