@@ -1,3 +1,9 @@
+python-pyxattr (0.9.0-1) UNRELEASED; urgency=medium
+
+  * New upstream release, fixing many other issues, but none sensitive.
+
+ -- Iustin Pop <iustin@debian.org>  Thu, 10 Dec 2026 00:54:48 +0100
+
 python-pyxattr (0.8.2-1) unstable; urgency=high
 
   * New upstream security release, fixing a heap buffer over-read when an
