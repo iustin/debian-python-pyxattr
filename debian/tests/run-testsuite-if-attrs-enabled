@@ -8,7 +8,10 @@ if setfattr -n user.foo -v bar "$TESTFILE"; then
   echo "Temporary directory '$AUTOPKGTEST_TMP' has extended attributes, running tests"
   export TEST_DIR="$AUTOPKGTEST_TMP"
   echo "* testing Python 3"
-  python3 tests/test_xattr.py
+  cp -r tests "$AUTOPKGTEST_TMP/"
+  cd "$AUTOPKGTEST_TMP"
+  python3 -c 'import xattr; print(xattr); print(xattr.__version__)'
+  python3 -m pytest tests/
 else
   echo "Temporary directory '$AUTOPKGTEST_TMP' doesn't have extended attributes enabled"
   echo "Skipping the tests :("
