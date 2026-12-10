@@ -1,3 +1,11 @@
+python-pyxattr (0.8.1-1+deb13u1) trixie; urgency=medium
+
+  * Backport upstream fix for a heap buffer over-read when an extended
+    attribute changes size while being read (GHSA-654c-pch2-4pcx; no CVE
+    assigned yet). (Closes: #1156949)
+
+ -- Iustin Pop <iustin@debian.org>  Thu, 10 Dec 2026 20:49:45 +0100
+
 python-pyxattr (0.8.1-1) unstable; urgency=medium
 
   * Minor upstream release (mostly non-code).
