@@ -14,12 +14,11 @@ DPKG_EXPORT_BUILDFLAGS = 1
 include /usr/share/dpkg/buildflags.mk
 
 %:
-	dh $@ --with python3,sphinxdoc --buildsystem=pybuild
+	dh $@ --buildsystem=pybuild
 
 # Also build the documentation
-override_dh_auto_build:
-	dh_auto_build
-	PYTHONPATH=. http_proxy='127.0.0.1:9' make doc
+execute_after_dh_auto_build-indep:
+	PYTHONPATH=. http_proxy='127.0.0.1:9' https_proxy='127.0.0.1:9' $(MAKE) doc
 
 # ... and clean it
 override_dh_auto_clean:

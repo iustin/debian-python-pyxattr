@@ -1,11 +1,17 @@
 Source: python-pyxattr
 Section: python
 Maintainer: Iustin Pop <iustin@debian.org>
-Build-Depends: debhelper-compat (= 13), dh-python,
- python3-all, python3-all-dev,
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ libpython3-all-dev,
+ pybuild-plugin-pyproject,
+ python3-all-dev:native,
  python3-setuptools (>= 77),
- python3-sphinx, python3-myst-parser,
- pybuild-plugin-pyproject
+Build-Depends-Indep:
+ dh-sequence-sphinxdoc,
+ python3-myst-parser,
+ python3-sphinx,
 Standards-Version: 4.7.4
 Homepage: https://pyxattr.k1024.org/
 Vcs-Browser: https://salsa.debian.org/debian/python-pyxattr
