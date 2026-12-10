@@ -1,8 +1,21 @@
-python-pyxattr (0.9.0-1) UNRELEASED; urgency=medium
+python-pyxattr (0.9.0-1) unstable; urgency=medium
 
-  * New upstream release, fixing many other issues, but none sensitive.
+  * New upstream release:
+    - Fix a heap buffer over-read in list/get_all/listxattr when a
+      filesystem returns an unterminated attribute name list (e.g. 9p).
+    - Fix a memory leak in get_all/list on error paths and a reference
+      leak in set/remove.
+    - Ship PEP 561 type stubs and enable GNU/Hurd support.
+  * Separate documentation build to arch-indep only and fix cross-building,
+    based on patch by Helmut Grohne (Closes: #1124555); re-enable arm64
+    cross-builds in Salsa CI.
+  * Drop remote status badges from the README shipped in the HTML docs.
+  * Fix autopkgtest to actually invoke pytest.
+  * Modernize packaging (Standards-Version 4.7.4, debhelper-compat 14,
+    pyproject/myst-parser, watch v5, DEP-12 upstream metadata, copyright
+    and rules cleanups).
 
- -- Iustin Pop <iustin@debian.org>  Thu, 10 Dec 2026 00:54:48 +0100
+ -- Iustin Pop <iustin@debian.org>  Thu, 10 Dec 2026 16:38:58 +0100
 
 python-pyxattr (0.8.2-1) unstable; urgency=high
 
